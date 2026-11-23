@@ -53,7 +53,7 @@ export const experience: ExperienceEntry[] = [
     summary:
       "Designing, building, and deploying custom applications using AI-assisted development — from original concepts to tools that solve everyday problems.",
     highlights: [
-      "Five applications across leagues, fitness, and family life",
+      "Seven applications across small business, leagues, fitness, and family life",
       "Concept → design → build → test → deploy",
     ],
     visible: true,

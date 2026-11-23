@@ -46,6 +46,96 @@ export const projects: Project[] = [
     repoUrl: "",
   },
   {
+    slug: "microdough-cookie-club",
+    title: "Microdough Cookie Club",
+    tagline: "A QR-code feedback and giveaway app for a local cookie pop-up.",
+    category: "Small Business",
+    status: "Live",
+    icon: "cookie",
+    featured: true,
+    overview:
+      "A mobile-first app for Microdough (@micro.dough), a small-batch cookie business that sells at pop-ups. Customers scan a QR code to rate the cookies they tried and enter to win a free six-pack. The owner gets a dashboard that turns that feedback into menu decisions.",
+    // DRAFT — confirm or rewrite in your own words.
+    problem:
+      "At a pop-up, feedback is mostly smiles and passing comments, which is hard to act on. The owner wanted to know which cookies people would actually buy again, what to bake next, and to run a fair giveaway that rewards people for answering.",
+    role:
+      "Builder. I designed, built, tested, and deployed the app for the owner using AI-assisted development.",
+    solution:
+      "Customers get a quick tasting card on their phone. The owner gets pop-up and flavor management, a leaderboard, a menu planner, printable QR signs, and a winner drawing that picks one six-pack winner per pop-up.",
+    focusAreas: [
+      "Designing for a 30-second interaction at a busy pop-up table",
+      "Turning raw ratings into clear menu decisions for a small business owner",
+      "Building a giveaway that is fair, auditable, and respects privacy",
+    ],
+    features: [
+      "QR-code tasting card: 1–5 star ratings and \"would you buy again?\" for each cookie",
+      "Favorite-cookie vote, \"what should I bake next?\" suggestions, and comments",
+      "Optional entry for a free six-pack, with one winner drawn per pop-up",
+      "Menu planner that sorts cookies into \"bring every time\", \"keep in rotation\", \"save for later\", \"rethink\", or \"needs more tastings\"",
+      "Leaderboard ranked by a fair score, so a cookie with two 5-star ratings doesn't outrank one with fifty",
+      "Printable QR signs for every pop-up, plus CSV export of feedback",
+    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Neon Postgres", "Drizzle ORM", "Vercel", "GitHub"],
+    challenges: [
+      "Making the winner drawing trustworthy: the database refuses a second winner for the same pop-up, and every draw is recorded in a log that can't be edited.",
+      "Keeping customers anonymous: survey answers are stored separately from giveaway entries, which are the only place personal details live.",
+      "Ranking fairly with few ratings: new cookies start from a neutral score so one early 5-star rating can't put them at the top.",
+    ],
+    // DRAFT — confirm these match what you took away.
+    lessons: [
+      "A small business owner needs answers more than charts, so the menu planner sorts every cookie into a plain-language group.",
+      "Reliable beats clever: admin pages reload fully after each action, because the faster in-place update was unreliable in testing.",
+    ],
+    screenshots: [],
+    liveUrl: "https://microdoughcookieclub.vercel.app",
+    repoUrl: "",
+  },
+  {
+    // DRAFT — confirm LU's is comfortable being named publicly before deploying this.
+    slug: "lus-academy",
+    title: "LU's Academy",
+    tagline: "A training app for LU's Sandwiches: new-hire video lessons, employee logins, and progress tracking.",
+    category: "Small Business",
+    status: "In development",
+    icon: "academy",
+    featured: true,
+    overview:
+      "A mobile-first training platform for LU's Sandwiches, a Vietnamese sandwich shop in Minneapolis with several locations. New hires sign in on their phone, watch short video lessons in their language, and managers can see who has completed what.",
+    problem:
+      "Training new restaurant staff across multiple locations usually depends on whoever is on shift. LU's wanted consistent onboarding that employees could do on their phones, in English, Vietnamese, or Spanish, with a clear record of progress for managers.",
+    role:
+      "Builder and product lead. I ran discovery with the owner to make the key decisions, from how employees sign in to which languages to support, then designed the system and am building it in phases with AI-assisted development.",
+    solution:
+      "An invite-only web app. Managers send a QR-code invite, the new hire verifies their phone number, and they land on a personal dashboard of assigned courses. Video lessons track real watch time, and managers see progress for their location.",
+    focusAreas: [
+      "Discovery with a real business owner, turning conversations into documented decisions",
+      "Designing for a multilingual workforce on their own phones",
+      "Security and data ownership: each business's employees and videos stay private to that business",
+      "Building in phases so the foundation is solid before features are added",
+    ],
+    features: [
+      "Invite-only sign-in with a QR code and phone verification. There's no public sign-up.",
+      "Owner, manager, and employee roles across multiple locations",
+      "English, Vietnamese, and Spanish interface",
+      "Private video lessons with progress tracking that can't be skipped ahead",
+      "Courses that unlock in order, plus employee and manager dashboards",
+    ],
+    technologies: ["Next.js", "React", "Tailwind CSS", "Supabase", "Twilio Verify", "Vercel"],
+    challenges: [
+      "Text-message sign-in requires carrier compliance approval before codes can reach US phones, so launch depends on an outside approval process.",
+      "Translations need review by native speakers before employees rely on them.",
+      "Making progress honest: the app only counts a video as watched when real time has passed, not when someone drags to the end.",
+    ],
+    // DRAFT — confirm these match what you took away.
+    lessons: [
+      "Documenting every discovery decision means each build choice traces back to something the owner agreed to.",
+      "For a real business, a tested foundation comes before a fast demo.",
+    ],
+    screenshots: [],
+    liveUrl: "",
+    repoUrl: "",
+  },
+  {
     slug: "momentum",
     title: "Momentum",
     tagline: "A personal workout log designed to make tracking fitness organized and easy to stick with.",

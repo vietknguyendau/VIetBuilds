@@ -12,6 +12,8 @@ export const tools: Tool[] = [
   { name: "GitHub", status: "Using", description: "Version control and project history.", visible: true },
   { name: "Vercel", status: "Using", description: "Hosting and deployment for live applications.", visible: true },
   { name: "Supabase", status: "Using", description: "Database and authentication for app data.", visible: true },
+  { name: "Neon Postgres", status: "Using", description: "Serverless Postgres database (Microdough Cookie Club).", visible: true },
+  { name: "Twilio Verify", status: "Using", description: "Phone-number sign-in codes (LU's Academy).", visible: true },
   { name: "GoHighLevel", status: "Exploring", description: "CRM and marketing automation for small businesses.", visible: true },
   // Only set visible: true once you've verified you've built a Google Calendar integration.
   { name: "Google Calendar integrations", status: "Using", description: "Scheduling and calendar sync.", visible: false },

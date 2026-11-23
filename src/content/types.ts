@@ -5,7 +5,7 @@
  * - in `npm run dev` they show a dashed "TODO" hint so you know what to fill in
  */
 
-export type ProjectCategory = "Leagues & Competition" | "Health & Wellness";
+export type ProjectCategory = "Small Business" | "Leagues & Competition" | "Health & Wellness";
 
 export type ProjectStatus = "Live" | "In development" | "Private" | "";
 
@@ -28,7 +28,7 @@ export interface Project {
   /** Leave "" if you don't want a status badge. */
   status: ProjectStatus;
   /** Lucide icon name used on placeholder visuals (see components/project-visual.tsx). */
-  icon: "trophy" | "dumbbell" | "flag" | "users" | "heart";
+  icon: "trophy" | "dumbbell" | "flag" | "users" | "heart" | "cookie" | "academy";
   featured: boolean;
 
   overview: string;

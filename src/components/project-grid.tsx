@@ -27,13 +27,32 @@ const layouts: Record<number, string[]> = {
     "sm:col-span-3 lg:col-span-6",
     "sm:col-span-3 lg:col-span-6",
   ],
+  6: [
+    "sm:col-span-6 lg:col-span-7 lg:row-span-2",
+    "sm:col-span-3 lg:col-span-5",
+    "sm:col-span-3 lg:col-span-5",
+    "sm:col-span-6 lg:col-span-4",
+    "sm:col-span-3 lg:col-span-4",
+    "sm:col-span-3 lg:col-span-4",
+  ],
+  7: [
+    "sm:col-span-6 lg:col-span-7 lg:row-span-2",
+    "sm:col-span-3 lg:col-span-5",
+    "sm:col-span-3 lg:col-span-5",
+    "sm:col-span-3 lg:col-span-6",
+    "sm:col-span-3 lg:col-span-6",
+    "sm:col-span-3 lg:col-span-6",
+    "sm:col-span-3 lg:col-span-6",
+  ],
 };
+/** Beyond seven, extra projects fill in as half-width tiles. */
+const extraSpan = "sm:col-span-3 lg:col-span-6";
 
 export function ProjectGrid({ projects, categories }: { projects: Project[]; categories: ProjectCategory[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const filters: Filter[] = ["All", ...categories];
   const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
-  const spans = layouts[Math.min(visible.length, 5)] ?? layouts[5];
+  const spans = layouts[Math.min(visible.length, 7)] ?? layouts[7];
 
   return (
     <div>
@@ -63,7 +82,7 @@ export function ProjectGrid({ projects, categories }: { projects: Project[]; cat
 
       <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-6 sm:gap-4 lg:auto-rows-[minmax(250px,auto)] lg:grid-cols-12">
         {visible.map((p, i) => (
-          <li key={p.slug} className={cn("scroll-rise", spans[i % spans.length])}>
+          <li key={p.slug} className={cn("scroll-rise", spans[i] ?? extraSpan)}>
             <ProjectTile project={p} hero={i === 0 && visible.length >= 3} />
           </li>
         ))}
