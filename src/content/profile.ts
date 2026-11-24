@@ -43,6 +43,22 @@ export const profile = {
   },
 
   /**
+   * Digital business card (/card) and the "Save contact" file.
+   * Everything here is PUBLIC: it's on the page and inside the downloadable contact.
+   */
+  card: {
+    title: "Software & Solutions Builder",
+    org: "Viet / builds",
+    /** E.164 format for call/text links and the contact file. */
+    phone: "+17637771671",
+    phoneDisplay: "763-777-1671",
+    /** Optional. Leave "" to hide. Use an address you're happy to share publicly. */
+    email: "",
+    /** The short address printed in the QR code. Keep it short so the code stays simple. */
+    qrUrl: "https://vietnguyendau.com/card",
+  },
+
+  /**
    * Headshot images in /public/images/headshot/.
    * `portrait` (4:5) fills the hero photo tile; `src` (square) is used for small avatars.
    * Leave either "" to fall back to the "VN" monogram.
@@ -58,5 +74,5 @@ export const siteConfig = {
   title: `${profile.name} — VIET / BUILDS`,
   description:
     "Viet Nguyen-Dau is a business development professional and entrepreneur who uses AI-assisted development to turn ideas and operational challenges into working applications.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.vietnguyendau.com").replace(/\/$/, ""),
 };
