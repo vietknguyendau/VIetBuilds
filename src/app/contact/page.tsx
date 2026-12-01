@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { MapPin, MessageSquareText, Phone } from "lucide-react";
+import { CalendarCheck, MapPin, MessageSquareText, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { Bento, Container, Tile } from "@/components/ui";
 import { brand } from "@/content/business";
 import { profile } from "@/content/profile";
+import { isBookingConfigured } from "@/lib/google-calendar";
 
 export const metadata: Metadata = {
   title: "Book a Free Consultation",
@@ -48,6 +49,18 @@ export default function ContactPage() {
                 ))}
               </ol>
             </div>
+            {isBookingConfigured() ? (
+              <div className="rounded-2xl bg-white/5 p-5">
+                <p className="font-display text-lg font-semibold text-frost">Rather pick a time right now?</p>
+                <a
+                  href="/book"
+                  data-track="book_from_contact"
+                  className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-[0.9375rem] font-semibold text-spruce-900 hover:bg-amber-300"
+                >
+                  <CalendarCheck className="size-4" aria-hidden="true" /> Book a call
+                </a>
+              </div>
+            ) : null}
             <div className="mt-auto space-y-3 border-t border-white/10 pt-6 text-frost">
               <p className="text-sm text-mist">Prefer to talk now?</p>
               <div className="flex flex-wrap gap-2">

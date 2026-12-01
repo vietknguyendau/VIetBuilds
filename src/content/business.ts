@@ -13,10 +13,38 @@ export const brand = {
   area: "Minneapolis · Serving the Twin Cities",
   areaServed: ["Minneapolis", "St. Paul", "Twin Cities", "Minnesota"],
   /**
-   * Scheduling link (Google Calendar appointment schedule or Cal.com).
-   * Leave "" until you choose one: the thank-you page then says you'll reach out instead.
+   * External scheduling link (only if you ever switch away from the built-in /book page).
+   * Leave "" to use /book, which is shown once Google Calendar is connected.
    */
   bookingUrl: "",
+};
+
+/**
+ * Built-in booking page (/book). Availability comes from your Google Calendar:
+ * any busy event blocks the slot. Times are in `timeZone`.
+ * Days: 0 = Sunday … 6 = Saturday. Each day lists ["start", "end"] windows (24-hour "HH:MM").
+ */
+export const booking = {
+  title: "Free 30-minute consultation",
+  durationMinutes: 30,
+  /** Gap kept free before and after other events on your calendar. */
+  bufferMinutes: 15,
+  /** How far apart start times are offered. */
+  stepMinutes: 30,
+  /** Earliest bookable time, counted from now. */
+  minNoticeHours: 12,
+  /** How many days ahead people can book. */
+  daysAhead: 14,
+  timeZone: "America/Chicago",
+  timeZoneLabel: "Central Time",
+  hours: {
+    1: [["12:00", "13:00"], ["17:30", "19:30"]],
+    2: [["12:00", "13:00"], ["17:30", "19:30"]],
+    3: [["12:00", "13:00"], ["17:30", "19:30"]],
+    4: [["12:00", "13:00"], ["17:30", "19:30"]],
+    5: [["12:00", "13:00"]],
+    6: [["09:00", "12:00"]],
+  } as Record<number, [string, string][]>,
 };
 
 export const hero = {

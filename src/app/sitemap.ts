@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.filter((p) => !p.isPrivate).map((p) => page(`/work/${p.slug}`, p.category === "Personal projects" ? 0.4 : 0.7)),
     page("/about", 0.7),
     page("/contact", 0.9),
+    page("/book", 0.8),
     page("/privacy", 0.2),
   ];
 }

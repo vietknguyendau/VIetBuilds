@@ -57,7 +57,19 @@ If neither is configured, the form asks visitors to call or text instead, so no 
 | `CONTACT_FROM_EMAIL` | A sender on a domain verified in Resend, e.g. `VietBuilds <hello@vietnguyendau.com>` |
 | `CONTACT_TO_EMAIL` | The inbox that receives consultation requests |
 
-**Scheduling:** set `brand.bookingUrl` in `business.ts` (Cal.com, Calendly, etc.). The thank-you page then shows a "Pick a time" button.
+## Booking page (`/book`)
+
+A built-in scheduler on top of Google Calendar. Visitors see open times (your hours in `booking` in `business.ts`, minus anything busy on your calendar), pick one, and get a Google Calendar invite with a Meet link (or a phone call). Every booking is re-checked against the calendar before it's saved.
+
+One-time setup:
+
+1. In Google Cloud Console, create a project, enable the **Google Calendar API**, and set up the OAuth consent screen (External). Add yourself as a test user, then **publish the app**: in Testing mode the connection expires after 7 days.
+2. Create an OAuth client ID (Web application) with these redirect URIs:
+   `https://www.vietnguyendau.com/api/google/callback` (and the preview URL's `/api/google/callback` if you'll connect from a preview).
+3. In Vercel add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `BOOKING_ADMIN_KEY` (any long random string), then redeploy.
+4. Visit `/api/google/connect?key=<BOOKING_ADMIN_KEY>`, approve access, and copy the token it shows into Vercel as `GOOGLE_REFRESH_TOKEN`. Redeploy.
+
+Optional: `GOOGLE_CALENDAR_ID` (default `primary`), and `GOOGLE_BUSY_CALENDAR_IDS` (comma-separated extra calendars that should block time). Until Google is connected, `/book` points people to the consultation form. To preview it locally, run with `BOOKING_DEMO=1`.
 
 ## Analytics
 

@@ -117,7 +117,7 @@ export function ContactForm() {
                 name="challenges"
                 value={c}
                 defaultChecked={values.challenges?.includes(c)}
-                className="mt-1 size-4 shrink-0 accent-[var(--signal)]"
+                className="mt-1 size-4 shrink-0 accent-[var(--signal)] [color-scheme:light]"
               />
               <span>{c}</span>
             </label>
@@ -158,7 +158,7 @@ export function ContactForm() {
                 value={m}
                 required
                 defaultChecked={values.contactMethod === m}
-                className="size-4 accent-[var(--signal)]"
+                className="size-4 accent-[var(--signal)] [color-scheme:light]"
               />
               {m}
             </label>
@@ -195,7 +195,7 @@ export function ContactForm() {
   );
 }
 
-function inputClass(invalid: boolean) {
+export function inputClass(invalid: boolean) {
   return cn(
     "block w-full rounded-2xl border bg-page px-4 py-3.5 text-[0.9875rem] text-ink placeholder:text-ink-3 transition-colors",
     "focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/25",
