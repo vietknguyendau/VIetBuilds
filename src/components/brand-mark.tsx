@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({ className }: { className?: string }) {
@@ -7,7 +6,7 @@ export function BrandMark({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn("group inline-flex items-baseline gap-1 font-display text-lg font-semibold tracking-tight", className)}
-      aria-label={`${profile.name} — home`}
+      aria-label="VietBuilds, home"
     >
       <span>Viet</span>
       <span className="text-signal transition-transform duration-300 group-hover:rotate-12" aria-hidden="true">

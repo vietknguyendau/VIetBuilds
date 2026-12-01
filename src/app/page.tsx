@@ -1,25 +1,24 @@
-import { About } from "@/components/sections/about";
-import { Approach } from "@/components/sections/approach";
-import { Contact } from "@/components/sections/contact";
-import { Experience } from "@/components/sections/experience";
+import { Challenges } from "@/components/sections/challenges";
+import { ConsultCta } from "@/components/sections/consult-cta";
 import { Hero } from "@/components/sections/hero";
-import { Philosophy } from "@/components/sections/philosophy";
+import { Process } from "@/components/sections/process";
 import { FeaturedProjects } from "@/components/sections/projects";
-import { Tools } from "@/components/sections/tools";
-import { TrueNorth } from "@/components/sections/truenorth";
+import { SolutionsOverview } from "@/components/sections/solutions-overview";
+import { Why } from "@/components/sections/why";
 
+/**
+ * Homepage story: the problem → what we build → proof → how we work → who you'll work with → book a call.
+ */
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <Challenges />
+      <SolutionsOverview />
       <FeaturedProjects />
-      <About />
-      <TrueNorth />
-      <Approach />
-      <Tools />
-      <Experience />
-      <Philosophy />
-      <Contact />
+      <Process />
+      <Why />
+      <ConsultCta />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Cookie, Dumbbell, Flag, GraduationCap, HeartPulse, Lock, Trophy, Users } from "lucide-react";
+import { Cookie, Dumbbell, Flag, GraduationCap, HeartPulse, Lock, Radar, Scissors, Trophy, Users, Zap } from "lucide-react";
 import type { Project } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -11,12 +11,16 @@ export const projectIcons = {
   heart: HeartPulse,
   cookie: Cookie,
   academy: GraduationCap,
+  scissors: Scissors,
+  radar: Radar,
+  zap: Zap,
 } as const;
 
-/** Leagues read warm (marigold), health reads fresh green (moss), small business reads cream. */
+/** Client work reads warm (marigold), concepts and tools read cream, personal projects read fresh green (moss). */
 export function categoryHue(project: Project) {
-  if (project.category === "Small Business") return "var(--color-cream)";
-  return project.category === "Leagues & Competition" ? "var(--color-amber-400)" : "var(--color-moss)";
+  if (project.category === "Client work") return "var(--color-amber-400)";
+  if (project.category === "Concepts & tools") return "var(--color-cream)";
+  return "var(--color-moss)";
 }
 
 /**

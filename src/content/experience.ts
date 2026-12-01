@@ -47,14 +47,14 @@ export const experience: ExperienceEntry[] = [
     visible: true,
   },
   {
-    org: "Independent",
-    role: "AI-Assisted Application Builder",
+    org: "VietBuilds",
+    role: "Founder & AI Solutions Architect",
     period: "",
     summary:
-      "Designing, building, and deploying custom applications using AI-assisted development — from original concepts to tools that solve everyday problems.",
+      "Helping businesses solve operational problems with practical software and automation: booking and AI receptionist systems, staff training, customer feedback tools and more.",
     highlights: [
-      "Seven applications across small business, leagues, fitness, and family life",
-      "Concept → design → build → test → deploy",
+      "Client work for local businesses, plus my own apps",
+      "Discovery, strategy, design, build, testing and support",
     ],
     visible: true,
   },

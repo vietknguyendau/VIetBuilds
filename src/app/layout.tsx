@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "@fontsource-variable/instrument-sans";
+import { Analytics } from "@vercel/analytics/next";
+import { TrackClicks } from "@/components/analytics";
 import { MotionEffects } from "@/components/motion-effects";
 import { SiteFooter } from "@/components/site-footer";
 import { ViewTransitions } from "next-view-transitions";
@@ -78,6 +80,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <MotionEffects />
+        <TrackClicks />
+        <Analytics />
       </body>
     </html>
     </ViewTransitions>

@@ -5,9 +5,28 @@
  * - in `npm run dev` they show a dashed "TODO" hint so you know what to fill in
  */
 
-export type ProjectCategory = "Small Business" | "Leagues & Competition" | "Health & Wellness";
+/** Our Work is grouped by kind of work, client work first. */
+export type ProjectCategory = "Client work" | "Concepts & tools" | "Personal projects";
 
-export type ProjectStatus = "Live" | "In development" | "Private" | "";
+/**
+ * Honest status labels. Pick the one that is true today:
+ *  Live           – real people use it now
+ *  Active pilot   – a real business is trying it in their day-to-day
+ *  In development – being built; not in daily use yet
+ *  Prototype      – working build, not intended for real use yet
+ *  Concept        – a demo or design to show an idea; not commissioned work
+ *  Internal tool  – something VietBuilds uses itself; never public
+ *  Private        – personal; details withheld
+ */
+export type ProjectStatus =
+  | "Live"
+  | "Active pilot"
+  | "In development"
+  | "Prototype"
+  | "Concept"
+  | "Internal tool"
+  | "Private"
+  | "";
 
 export interface Screenshot {
   /** Path inside /public, e.g. "/images/projects/momentum/dashboard.png" */
@@ -28,7 +47,7 @@ export interface Project {
   /** Leave "" if you don't want a status badge. */
   status: ProjectStatus;
   /** Lucide icon name used on placeholder visuals (see components/project-visual.tsx). */
-  icon: "trophy" | "dumbbell" | "flag" | "users" | "heart" | "cookie" | "academy";
+  icon: "trophy" | "dumbbell" | "flag" | "users" | "heart" | "cookie" | "academy" | "scissors" | "radar" | "zap";
   featured: boolean;
 
   overview: string;
@@ -48,6 +67,19 @@ export interface Project {
   liveUrl: string;
   /** Public repositories only. Never link a private repo. */
   repoUrl: string;
+  /**
+   * Who it's for, described generically ("A Minneapolis barbershop").
+   * Never use a client's name without their written permission.
+   */
+  client?: string;
+  /** One line under the status badge, e.g. what has to happen before it goes live. */
+  statusNote?: string;
+  /** Slugs from src/content/services.ts that this project demonstrates. */
+  services?: string[];
+  /** What the solution is designed to achieve. Goals, not results. */
+  intendedOutcomes?: string[];
+  /** Measured results only (with numbers and a time period). Leave empty until there's data. */
+  verifiedResults?: string[];
   /** Private projects never show screenshots, links, or detailed features. */
   isPrivate?: boolean;
   privacyNote?: string;

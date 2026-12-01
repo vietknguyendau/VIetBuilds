@@ -7,6 +7,7 @@ import { withViewTransition } from "@/lib/view-transition";
 import type { Project, ProjectCategory } from "@/content/types";
 import { cn } from "@/lib/utils";
 import { ProjectVisual } from "./project-visual";
+import { StatusBadge } from "./status-badge";
 import { vtName, vtTitleStyle } from "@/lib/view-transition";
 
 type Filter = "All" | ProjectCategory;
@@ -48,7 +49,15 @@ const layouts: Record<number, string[]> = {
 /** Beyond seven, extra projects fill in as half-width tiles. */
 const extraSpan = "sm:col-span-3 lg:col-span-6";
 
-export function ProjectGrid({ projects, categories }: { projects: Project[]; categories: ProjectCategory[] }) {
+export function ProjectGrid({
+  projects,
+  categories,
+  showFilters = true,
+}: {
+  projects: Project[];
+  categories: ProjectCategory[];
+  showFilters?: boolean;
+}) {
   const [filter, setFilter] = useState<Filter>("All");
   const filters: Filter[] = ["All", ...categories];
   const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
@@ -56,7 +65,8 @@ export function ProjectGrid({ projects, categories }: { projects: Project[]; cat
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+      {showFilters ? (
+      <div role="group" aria-label="Filter projects by category" className="mb-4 flex flex-wrap gap-2">
         {filters.map((f) => {
           const active = f === filter;
           return (
@@ -75,12 +85,13 @@ export function ProjectGrid({ projects, categories }: { projects: Project[]; cat
           );
         })}
       </div>
+      ) : null}
 
       <p className="sr-only" aria-live="polite">
         Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
       </p>
 
-      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-6 sm:gap-4 lg:auto-rows-[minmax(250px,auto)] lg:grid-cols-12">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-6 sm:gap-4 lg:auto-rows-[minmax(250px,auto)] lg:grid-cols-12">
         {visible.map((p, i) => (
           <li key={p.slug} className={cn("scroll-rise", spans[i] ?? extraSpan)}>
             <ProjectTile project={p} hero={i === 0 && visible.length >= 3} />
@@ -113,15 +124,15 @@ function ProjectTile({ project, hero }: { project: Project; hero: boolean }) {
         sizes={hero ? "(min-width: 1024px) 700px, 100vw" : "(min-width: 1024px) 500px, 100vw"}
       />
       <div className="relative mt-auto max-w-[34ch]">
-        <p className="text-sm font-medium text-ink-3">
-          {project.category}
-          {project.status && project.status !== "Private" ? <span className="text-signal"> / {project.status}</span> : null}
+        <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink-3">
+          {project.status ? <StatusBadge status={project.status} /> : null}
+          <span>{project.client ?? project.category}</span>
         </p>
         <h3
           style={vtTitleStyle(project.slug)}
           className={cn("mt-2 w-fit font-semibold text-balance", hero ? "text-[2.25rem] sm:text-[2.75rem]" : "text-2xl sm:text-[1.75rem]")}>
           {/* Stretched link: whole tile is clickable with a single tab stop */}
-          <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
+          <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
             {project.title}
           </Link>
         </h3>

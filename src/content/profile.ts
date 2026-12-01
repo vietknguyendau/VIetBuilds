@@ -71,8 +71,8 @@ export const profile = {
 } as const;
 
 export const siteConfig = {
-  title: `${profile.name} — VIET / BUILDS`,
+  title: "VietBuilds | AI Solutions, Custom Software & Business Automation in Minneapolis",
   description:
-    "Viet Nguyen-Dau is a business development professional and entrepreneur who uses AI-assisted development to turn ideas and operational challenges into working applications.",
+    "VietBuilds helps Twin Cities businesses save time, capture more opportunities and simplify operations with AI receptionists, booking systems, custom software and automation. Book a free consultation.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.vietnguyendau.com").replace(/\/$/, ""),
 };

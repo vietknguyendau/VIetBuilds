@@ -2,21 +2,22 @@ import { projectCategories, projects } from "@/content/projects";
 import { ProjectGrid } from "../project-grid";
 import { ButtonLink, Section, SectionIntro } from "../ui";
 
+/** Homepage: featured business work, each with an honest status badge. */
 export function FeaturedProjects() {
-  const featured = projects.filter((p) => p.featured);
+  const featured = projects.filter((p) => p.featured && p.category !== "Personal projects");
   return (
-    <Section id="projects" labelledBy="projects-title">
+    <Section id="work" labelledBy="work-title">
       <SectionIntro
-        id="projects-title"
-        title="Things I've built"
-        intro="Each one started as a problem I wanted solved or an idea I wanted to see exist. Open any project for the full story."
+        id="work-title"
+        title="Our work"
+        intro="Real projects for real businesses, each labeled with exactly where it stands today."
         action={
-          <ButtonLink href="/projects" variant="ghost">
-            See all projects
+          <ButtonLink href="/work" variant="ghost">
+            See all work
           </ButtonLink>
         }
       />
-      <ProjectGrid projects={featured} categories={projectCategories} />
+      <ProjectGrid projects={featured} categories={projectCategories} showFilters={false} />
     </Section>
   );
 }

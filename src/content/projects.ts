@@ -12,16 +12,237 @@ import type { Project } from "./types";
  *  - Only list technologies you've verified that project uses.
  *  - No user counts, performance numbers, or results unless they're real.
  *  - Only link public repos and public demos.
+ *  - Clients are described generically. Never use a client's name or logo
+ *    without their written permission.
+ *
+ * Order matters: client work first, then concepts and tools, then personal projects.
  */
 export const projects: Project[] = [
+  {
+    slug: "salon-booking-ai-receptionist",
+    title: "Salon Booking & AI Receptionist",
+    tagline: "Online booking, reminders and missed-call text-back for a busy barbershop, so the owner can keep cutting hair.",
+    category: "Client work",
+    status: "In development",
+    statusNote: "The trial version is built and tested. It becomes an active pilot once the owner starts using it day to day.",
+    client: "A Minneapolis barbershop and salon",
+    icon: "scissors",
+    featured: true,
+    services: ["ai-receptionists", "appointment-scheduling", "custom-software"],
+    overview:
+      "A booking and front-desk system for a two-chair barbershop and salon. Customers book online in a couple of taps, get a reminder the day before, and anyone whose call goes unanswered gets a text back. The owner sees the day at a glance, including who hasn't confirmed and who needs a call back.",
+    problem:
+      "The owner is usually mid-haircut when the phone rings. Calls get missed, booking happens by phone, and no-shows cost real money. She wanted online booking and an easier way to message customers, without changing the payment system she already uses.",
+    role:
+      "Consultant and builder. I sat down with the owner to understand her goals, services and no-show problem, recommended reminders and a no-show rule instead of taking deposits, and designed and built the system with AI-assisted development.",
+    solution:
+      "A booking system built around how the shop actually works: men's cuts first, a 10-minute time grid, day-before reminder texts customers can answer with one letter, and a simple daily view. Payments stay on the shop's existing system. An AI voice receptionist is planned as a one-month trial.",
+    focusAreas: [
+      "Discovery first: the owner's goals and daily routine shaped every feature",
+      "Recommending the simplest fix: reminders and a no-show rule instead of deposits",
+      "Keeping what already works: her payment system and website stay as they are",
+    ],
+    features: [
+      "One-tap booking that shows the next open time for the most popular service",
+      "Daily view with a goal tracker, unconfirmed appointments and a call-back list",
+      "Day-before reminder texts: reply C to confirm or R to reschedule",
+      "Text-back for missed calls, with quiet hours and opt-out respected",
+      "A no-show rule: after two no-shows, customers call to book instead",
+      "Double-booking blocked at the database level",
+    ],
+    technologies: ["Next.js", "TypeScript", "Supabase", "Twilio", "Vercel"],
+    challenges: [
+      "Business text messaging in the US requires carrier registration before reminders can go out, so launch depends on an outside approval.",
+      "Deposits were the owner's first idea; reminders plus a no-show rule solve the same problem without adding payment processing.",
+    ],
+    lessons: [
+      "The best solution is often smaller than the first request. Listening for the real goal (fewer empty chairs) led to a simpler system.",
+    ],
+    intendedOutcomes: [
+      "Fewer no-shows",
+      "More appointments booked online instead of by phone",
+      "Fewer missed calls turning into lost customers",
+    ],
+    verifiedResults: [],
+    screenshots: [],
+    liveUrl: "",
+    repoUrl: "",
+  },
+  {
+    slug: "restaurant-training-platform",
+    title: "Restaurant Training Platform",
+    tagline: "New-hire video lessons, employee logins and progress tracking for a multi-location restaurant.",
+    category: "Client work",
+    status: "In development",
+    statusNote: "Sign-in and the employee experience are built. Text-message sign-in is waiting on carrier approval.",
+    client: "A multi-location Minneapolis restaurant",
+    icon: "academy",
+    featured: true,
+    services: ["employee-training", "custom-software"],
+    overview:
+      "A mobile-first training platform for a restaurant with several locations. New hires sign in on their own phone, watch short video lessons in English, Vietnamese or Spanish, and managers see who has completed what.",
+    problem:
+      "Training new restaurant staff across several locations depended on whoever was on shift. The owner wanted consistent onboarding employees could do on their phones, in their language, with a clear record of progress for managers.",
+    role:
+      "Consultant, product lead and builder. I ran discovery with the owner to settle how employees sign in, which languages to support and who signs off on training, then designed the system and am building it in phases.",
+    solution:
+      "An invite-only web app. A manager shares a QR-code invite, the new hire verifies their phone number, and they land on a personal list of assigned courses. Video lessons track real watch time, and managers see progress for their location.",
+    focusAreas: [
+      "Discovery with a real business owner, with every decision written down",
+      "Designing for a multilingual workforce on their own phones",
+      "Privacy: each business's employees and videos stay private to that business",
+    ],
+    features: [
+      "Invite-only sign-in with a QR code and phone verification",
+      "Owner, manager and employee roles across multiple locations",
+      "English, Vietnamese and Spanish interface",
+      "Private video lessons whose progress can't be skipped ahead",
+      "Courses that unlock in order, plus employee and manager dashboards",
+    ],
+    technologies: ["Next.js", "React", "Tailwind CSS", "Supabase", "Twilio Verify", "Vercel"],
+    challenges: [
+      "Text-message sign-in needs carrier compliance approval before codes reach US phones.",
+      "Translations need native-speaker review before employees rely on them.",
+    ],
+    lessons: [
+      "Writing down each discovery decision means every build choice traces back to something the owner agreed to.",
+    ],
+    intendedOutcomes: [
+      "Every new hire gets the same training, at every location",
+      "Managers spend less time re-explaining the basics",
+      "A clear record of who has finished which training",
+    ],
+    verifiedResults: [],
+    screenshots: [],
+    liveUrl: "",
+    repoUrl: "",
+  },
+  {
+    slug: "popup-feedback-giveaway",
+    title: "Pop-up Feedback & Giveaway App",
+    tagline: "A QR-code tasting survey and fair giveaway that turns pop-up customers' opinions into menu decisions.",
+    category: "Client work",
+    status: "Live",
+    client: "A Twin Cities cookie pop-up",
+    icon: "cookie",
+    featured: true,
+    services: ["business-intelligence", "custom-software"],
+    overview:
+      "A mobile-first app for a small-batch cookie business that sells at pop-ups. Customers scan a QR code, rate the cookies they tried and can enter to win a free six-pack. The owner gets a dashboard that turns the feedback into menu decisions.",
+    problem:
+      "At a pop-up, feedback is mostly smiles and passing comments, which is hard to act on. The owner wanted to know which cookies people would buy again and what to bake next, and to reward people fairly for answering.",
+    role: "Builder. I designed, built, tested and deployed the app for the owner using AI-assisted development.",
+    solution:
+      "A 30-second tasting card on the customer's phone, plus an owner dashboard with a menu planner, a leaderboard, printable QR signs and an audited drawing that picks one winner per pop-up.",
+    focusAreas: [
+      "Designing for a 30-second interaction at a busy table",
+      "Turning raw ratings into plain-language menu decisions",
+      "A giveaway that is fair, auditable and respects privacy",
+    ],
+    features: [
+      "QR tasting card: 1–5 stars and \"would you buy again?\" per cookie",
+      "Favorite vote, \"bake next\" suggestions and comments",
+      "Optional entry for a free six-pack, one winner per pop-up",
+      "Menu planner that sorts each cookie into bring every time, keep in rotation, save for later, rethink, or needs more tastings",
+      "Leaderboard ranked by a fair score, so two early 5-star ratings can't top fifty",
+      "Printable QR signs and CSV export",
+    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Neon Postgres", "Drizzle ORM", "Vercel"],
+    challenges: [
+      "A trustworthy drawing: the database refuses a second winner for the same pop-up, and every draw is logged permanently.",
+      "Anonymous surveys: answers are stored separately from giveaway entries, the only place personal details live.",
+    ],
+    lessons: [
+      "A small business owner needs answers more than charts, so every cookie gets a plain-language recommendation.",
+    ],
+    intendedOutcomes: [
+      "Know which cookies to bring to every pop-up",
+      "Hear what customers want baked next",
+      "Grow a list of customers who opted in",
+    ],
+    verifiedResults: [],
+    screenshots: [],
+    liveUrl: "",
+    repoUrl: "",
+  },
+  {
+    slug: "review-radar",
+    title: "Review Radar",
+    tagline: "Business intelligence that turns public information into evidence-based opportunity reports.",
+    category: "Concepts & tools",
+    status: "Internal tool",
+    statusNote: "Used by VietBuilds internally. It isn't offered as a product.",
+    icon: "radar",
+    featured: true,
+    services: ["business-intelligence", "lead-nurturing-crm"],
+    overview:
+      "An internal research tool. It looks at publicly available information about Twin Cities businesses, such as their Google listing and website, and highlights where practical technology could help, with the evidence for every finding.",
+    problem:
+      "Good recommendations start with facts. Before talking to a business, I want to understand what's already in place, so I suggest the simplest fix rather than something it doesn't need.",
+    role: "Founder and builder. I designed the scoring and evidence rules and built the tool for my own use.",
+    solution:
+      "A pipeline that finds businesses by area and industry, checks their public website (respecting each site's crawling rules), detects the tools already in use, and records each opportunity as verified, inferred or needing confirmation.",
+    focusAreas: [
+      "Evidence first: every finding shows its source and how certain it is",
+      "\"Missing\" isn't the same as \"a gap\": unknowns stay unknown until confirmed",
+      "Recommend connecting to tools a business already uses before building anything new",
+    ],
+    features: [
+      "Search by area and industry across the Twin Cities",
+      "Website check that respects robots.txt and detects booking, ordering and website platforms",
+      "Opportunity findings labeled verified, inferred or needs confirmation",
+      "Separate reputation and digital scores, each with a confidence level",
+      "Pipeline, notes and cost tracking with a daily safety limit",
+    ],
+    technologies: ["Next.js", "TypeScript", "Neon Postgres", "Google Places API", "Vercel"],
+    challenges: ["Keeping costs predictable: usage is logged and capped daily, and recent website checks are reused."],
+    lessons: ["Being explicit about certainty makes recommendations more trustworthy."],
+    intendedOutcomes: ["Better-prepared conversations with business owners", "Recommendations that start from what a business already has"],
+    verifiedResults: [],
+    screenshots: [],
+    liveUrl: "",
+    repoUrl: "",
+  },
+  {
+    // DRAFT — fill in what the demo includes. It was a pitch demo, not client work:
+    // never show the real company's name or branding here.
+    slug: "electrician-website-concept",
+    title: "Electrician Website Concept",
+    tagline: "A website concept for a commercial electrical contractor, built as a demo.",
+    category: "Concepts & tools",
+    status: "Concept",
+    statusNote: "A demo made to show what's possible. It wasn't commissioned, and no company is named.",
+    icon: "zap",
+    featured: false,
+    services: ["website-development"],
+    overview:
+      "A website concept for a commercial electrical contractor, built to show a business owner what a modern site for their company could look like.",
+    problem:
+      "Many commercial service businesses run on referrals with an outdated website or none at all, which makes it harder for new customers to find them and ask for a quote.",
+    role: "Designer and builder of the demo.",
+    solution: "A modern, mobile-friendly website concept tailored to a commercial contractor.",
+    focusAreas: [
+      "Showing instead of telling: a working demo before any commitment",
+      "Designing for a commercial audience that needs credibility and a fast way to ask for a quote",
+    ],
+    features: [],
+    technologies: ["Next.js", "Vercel"],
+    challenges: [],
+    lessons: [],
+    intendedOutcomes: [],
+    verifiedResults: [],
+    screenshots: [],
+    liveUrl: "",
+    repoUrl: "",
+  },
   {
     slug: "ten-man-fantasy-football",
     title: "10-Man Fantasy Football League",
     tagline: "An original league concept with its own rules and challenges, turned into a deployed app.",
-    category: "Leagues & Competition",
+    category: "Personal projects",
     status: "Live",
     icon: "trophy",
-    featured: true,
+    featured: false,
     overview:
       "A fantasy football competition built around a creative 10-person league concept — with its own rules, challenges, and season-long experiences that standard fantasy platforms weren't designed to handle.",
     problem:
@@ -46,103 +267,13 @@ export const projects: Project[] = [
     repoUrl: "",
   },
   {
-    slug: "microdough-cookie-club",
-    title: "Microdough Cookie Club",
-    tagline: "A QR-code feedback and giveaway app for a local cookie pop-up.",
-    category: "Small Business",
-    status: "Live",
-    icon: "cookie",
-    featured: true,
-    overview:
-      "A mobile-first app for Microdough (@micro.dough), a small-batch cookie business that sells at pop-ups. Customers scan a QR code to rate the cookies they tried and enter to win a free six-pack. The owner gets a dashboard that turns that feedback into menu decisions.",
-    // DRAFT — confirm or rewrite in your own words.
-    problem:
-      "At a pop-up, feedback is mostly smiles and passing comments, which is hard to act on. The owner wanted to know which cookies people would actually buy again, what to bake next, and to run a fair giveaway that rewards people for answering.",
-    role:
-      "Builder. I designed, built, tested, and deployed the app for the owner using AI-assisted development.",
-    solution:
-      "Customers get a quick tasting card on their phone. The owner gets pop-up and flavor management, a leaderboard, a menu planner, printable QR signs, and a winner drawing that picks one six-pack winner per pop-up.",
-    focusAreas: [
-      "Designing for a 30-second interaction at a busy pop-up table",
-      "Turning raw ratings into clear menu decisions for a small business owner",
-      "Building a giveaway that is fair, auditable, and respects privacy",
-    ],
-    features: [
-      "QR-code tasting card: 1–5 star ratings and \"would you buy again?\" for each cookie",
-      "Favorite-cookie vote, \"what should I bake next?\" suggestions, and comments",
-      "Optional entry for a free six-pack, with one winner drawn per pop-up",
-      "Menu planner that sorts cookies into \"bring every time\", \"keep in rotation\", \"save for later\", \"rethink\", or \"needs more tastings\"",
-      "Leaderboard ranked by a fair score, so a cookie with two 5-star ratings doesn't outrank one with fifty",
-      "Printable QR signs for every pop-up, plus CSV export of feedback",
-    ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Neon Postgres", "Drizzle ORM", "Vercel", "GitHub"],
-    challenges: [
-      "Making the winner drawing trustworthy: the database refuses a second winner for the same pop-up, and every draw is recorded in a log that can't be edited.",
-      "Keeping customers anonymous: survey answers are stored separately from giveaway entries, which are the only place personal details live.",
-      "Ranking fairly with few ratings: new cookies start from a neutral score so one early 5-star rating can't put them at the top.",
-    ],
-    // DRAFT — confirm these match what you took away.
-    lessons: [
-      "A small business owner needs answers more than charts, so the menu planner sorts every cookie into a plain-language group.",
-      "Reliable beats clever: admin pages reload fully after each action, because the faster in-place update was unreliable in testing.",
-    ],
-    screenshots: [],
-    liveUrl: "https://microdoughcookieclub.vercel.app",
-    repoUrl: "",
-  },
-  {
-    // DRAFT — confirm LU's is comfortable being named publicly before deploying this.
-    slug: "lus-academy",
-    title: "LU's Academy",
-    tagline: "A training app for LU's Sandwiches: new-hire video lessons, employee logins, and progress tracking.",
-    category: "Small Business",
-    status: "In development",
-    icon: "academy",
-    featured: true,
-    overview:
-      "A mobile-first training platform for LU's Sandwiches, a Vietnamese sandwich shop in Minneapolis with several locations. New hires sign in on their phone, watch short video lessons in their language, and managers can see who has completed what.",
-    problem:
-      "Training new restaurant staff across multiple locations usually depends on whoever is on shift. LU's wanted consistent onboarding that employees could do on their phones, in English, Vietnamese, or Spanish, with a clear record of progress for managers.",
-    role:
-      "Builder and product lead. I ran discovery with the owner to make the key decisions, from how employees sign in to which languages to support, then designed the system and am building it in phases with AI-assisted development.",
-    solution:
-      "An invite-only web app. Managers send a QR-code invite, the new hire verifies their phone number, and they land on a personal dashboard of assigned courses. Video lessons track real watch time, and managers see progress for their location.",
-    focusAreas: [
-      "Discovery with a real business owner, turning conversations into documented decisions",
-      "Designing for a multilingual workforce on their own phones",
-      "Security and data ownership: each business's employees and videos stay private to that business",
-      "Building in phases so the foundation is solid before features are added",
-    ],
-    features: [
-      "Invite-only sign-in with a QR code and phone verification. There's no public sign-up.",
-      "Owner, manager, and employee roles across multiple locations",
-      "English, Vietnamese, and Spanish interface",
-      "Private video lessons with progress tracking that can't be skipped ahead",
-      "Courses that unlock in order, plus employee and manager dashboards",
-    ],
-    technologies: ["Next.js", "React", "Tailwind CSS", "Supabase", "Twilio Verify", "Vercel"],
-    challenges: [
-      "Text-message sign-in requires carrier compliance approval before codes can reach US phones, so launch depends on an outside approval process.",
-      "Translations need review by native speakers before employees rely on them.",
-      "Making progress honest: the app only counts a video as watched when real time has passed, not when someone drags to the end.",
-    ],
-    // DRAFT — confirm these match what you took away.
-    lessons: [
-      "Documenting every discovery decision means each build choice traces back to something the owner agreed to.",
-      "For a real business, a tested foundation comes before a fast demo.",
-    ],
-    screenshots: [],
-    liveUrl: "",
-    repoUrl: "",
-  },
-  {
     slug: "momentum",
     title: "Momentum",
     tagline: "A personal workout log designed to make tracking fitness organized and easy to stick with.",
-    category: "Health & Wellness",
+    category: "Personal projects",
     status: "",
     icon: "dumbbell",
-    featured: true,
+    featured: false,
     overview:
       "Momentum is a personal workout logging application built to make fitness tracking more organized, engaging, and convenient.",
     problem:
@@ -169,10 +300,10 @@ export const projects: Project[] = [
     slug: "chump-and-hero",
     title: "Chump & Hero",
     tagline: "A custom bowling league competition that brings an original competitive concept to life.",
-    category: "Leagues & Competition",
+    category: "Personal projects",
     status: "",
     icon: "users",
-    featured: true,
+    featured: false,
     overview:
       "Chump & Hero is a custom bowling league competition application built to bring an original competitive concept to life.",
     problem:
@@ -199,10 +330,10 @@ export const projects: Project[] = [
     slug: "golf-league-management",
     title: "Golf League Management",
     tagline: "A custom app to organize a golf league and make the experience smoother for everyone.",
-    category: "Leagues & Competition",
+    category: "Personal projects",
     status: "",
     icon: "flag",
-    featured: true,
+    featured: false,
     overview:
       "A custom application designed to organize and improve the golf league experience — for the people running it and the people playing in it.",
     problem:
@@ -229,10 +360,10 @@ export const projects: Project[] = [
     slug: "family-health-tracker",
     title: "Family Health Tracker",
     tagline: "A private app built to support my growing family.",
-    category: "Health & Wellness",
+    category: "Personal projects",
     status: "Private",
     icon: "heart",
-    featured: true,
+    featured: false,
     isPrivate: true,
     privacyNote:
       "This is a private application. To protect my family's privacy, no screenshots, data, or detailed features are shared publicly.",

@@ -7,7 +7,11 @@ import type { ReactNode } from "react";
 import { GitHubIcon } from "@/components/icons";
 import { ProjectVisual } from "@/components/project-visual";
 import { Bento, ButtonLink, Container, Tile, Todo } from "@/components/ui";
+import { ConsultCta } from "@/components/sections/consult-cta";
+import { ServiceIcon } from "@/components/service-icon";
+import { StatusBadge } from "@/components/status-badge";
 import { getProject, projects } from "@/content/projects";
+import { getService } from "@/content/services";
 import { isPublicUrl } from "@/lib/utils";
 import { vtName, vtTitleStyle } from "@/lib/view-transition";
 
@@ -24,10 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: project.title,
+    title: `${project.title}${project.client ? ` | ${project.client}` : ""}`,
     description: project.tagline,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: { title: project.title, description: project.tagline, url: `/projects/${project.slug}`, type: "article" },
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: { title: project.title, description: project.tagline, url: `/work/${project.slug}`, type: "article" },
   };
 }
 
@@ -42,6 +46,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const live = showLinks && isPublicUrl(project.liveUrl) ? project.liveUrl : "";
   const repo = showLinks && isPublicUrl(project.repoUrl) ? project.repoUrl : "";
   const hasLessons = project.challenges.length > 0 || project.lessons.length > 0;
+  const related = (project.services ?? []).map(getService).filter((s) => s !== undefined);
+  const intended = project.intendedOutcomes ?? [];
+  const verified = project.verifiedResults ?? [];
 
   return (
     <article className="pt-3 sm:pt-4">
@@ -53,11 +60,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             className="flex min-h-[420px] flex-col justify-between gap-10 sm:col-span-6 lg:col-span-8 lg:row-span-2 lg:p-12"
             style={{ viewTransitionName: vtName("project", project.slug) }}
           >
-            <Link href="/projects" className="group inline-flex items-center gap-2 self-start text-[0.9375rem] text-ink-2 hover:text-ink">
-              <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" /> All projects
+            <Link href="/work" className="group inline-flex items-center gap-2 self-start text-[0.9375rem] text-ink-2 hover:text-ink">
+              <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" /> All work
             </Link>
             <div>
-              <p className="text-ink-3">{project.category}</p>
+              <p className="flex flex-wrap items-center gap-2 text-ink-3">
+                {project.status ? <StatusBadge status={project.status} /> : null}
+                <span>{project.client ?? project.category}</span>
+              </p>
               <h1
                 style={vtTitleStyle(project.slug)}
                 className="mt-3 w-fit text-[clamp(2.6rem,6vw,4.75rem)] font-semibold leading-[1] tracking-[-0.025em] text-balance">
@@ -93,8 +103,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </Tile>
           <Tile className="sm:col-span-3 lg:col-span-4" animate index={2}>
             <dl className="space-y-5">
-              <Fact label="Status">{project.status || "Built"}</Fact>
-              <Fact label="My role">Concept, design, and AI-assisted build</Fact>
+              <Fact label="Status">
+                {project.status || "Built"}
+                {project.statusNote ? (
+                  <span className="mt-1 block font-sans text-[0.9375rem] font-normal tracking-normal text-ink-2">{project.statusNote}</span>
+                ) : null}
+              </Fact>
+              {project.client ? <Fact label="Client">{project.client}</Fact> : null}
               {project.technologies.length > 0 ? (
                 <Fact label="Built with">{project.technologies.join(", ")}</Fact>
               ) : (
@@ -109,7 +124,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <StoryTile title="Overview" className="sm:col-span-6 lg:col-span-7">
             <p>{project.overview}</p>
           </StoryTile>
-          <StoryTile title="The problem or original concept" className="sm:col-span-6 lg:col-span-5">
+          <StoryTile
+            title={project.category === "Personal projects" ? "The problem or original concept" : "The business challenge"}
+            className="sm:col-span-6 lg:col-span-5"
+          >
             <p>{project.problem}</p>
           </StoryTile>
           <StoryTile title="My role" className="sm:col-span-6 lg:col-span-5">
@@ -143,6 +161,26 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </StoryTile>
           ) : null}
         </Bento>
+        {intended.length > 0 || verified.length > 0 ? (
+          <Bento className="mt-3 sm:mt-4">
+            {intended.length > 0 ? (
+              <StoryTile title="Intended outcomes" className="sm:col-span-6 lg:col-span-6">
+                <p className="text-[0.9375rem] text-ink-3">What the solution is designed to achieve. These are goals, not measured results.</p>
+                <List items={intended} />
+              </StoryTile>
+            ) : null}
+            <StoryTile title="Verified results" className="sm:col-span-6 lg:col-span-6">
+              {verified.length > 0 ? (
+                <List items={verified} />
+              ) : (
+                <p>
+                  None reported yet. Results appear here only once they&apos;ve been measured
+                  {project.status === "Live" ? "." : ", after the project is in real use."}
+                </p>
+              )}
+            </StoryTile>
+          </Bento>
+        ) : null}
         {!hasLessons ? (
           <div className="mt-4">
             <Todo>add `challenges` and `lessons`; that tile appears once you do</Todo>
@@ -181,9 +219,36 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           )}
         </div>
 
+        {/* Related solutions */}
+        {related.length > 0 ? (
+          <section aria-labelledby="related-title" className="mt-16 sm:mt-24">
+            <h2 id="related-title" className="px-1 text-2xl font-semibold sm:px-2">
+              Related solutions
+            </h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+              {related.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/solutions/${s.slug}`}
+                    className="grain spotlight relative flex h-full gap-4 overflow-hidden rounded-tile bg-tile p-6 transition-colors hover:bg-tile-2"
+                  >
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-signal-fill/15 text-signal">
+                      <ServiceIcon icon={s.icon} className="size-[18px]" />
+                    </span>
+                    <span>
+                      <span className="block font-display text-lg font-semibold leading-snug">{s.name}</span>
+                      <span className="mt-0.5 block text-[0.9375rem] text-ink-2">{s.summary}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         {/* Next */}
         <Link
-          href={`/projects/${next.slug}`}
+          href={`/work/${next.slug}`}
           className="grain spotlight group relative mt-16 flex flex-col gap-2 overflow-hidden rounded-tile-lg bg-tile p-8 transition-colors hover:bg-tile-2 sm:mt-24 sm:p-12"
         >
           <span className="text-ink-3">Next project</span>
@@ -192,6 +257,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </span>
         </Link>
       </Container>
+      {project.category === "Personal projects" ? null : <ConsultCta title="Have a similar challenge?" />}
     </article>
   );
 }
