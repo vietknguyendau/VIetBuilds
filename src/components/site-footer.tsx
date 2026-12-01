@@ -22,11 +22,11 @@ export function SiteFooter() {
             <BrandMark />
             <p className="mt-3 font-display text-xl font-semibold tracking-tight">{brand.tagline}</p>
             <p className="mt-2 max-w-[42ch] text-[0.9375rem] text-ink-2">{brand.mission}</p>
-            <p className="mt-4 text-sm text-ink-3">{brand.area}</p>
+            <p className="mt-4 text-sm text-ink-2">{brand.area}</p>
             <SocialLinks className="mt-5" />
           </div>
           <nav aria-label="Solutions">
-            <p className="text-sm font-medium text-ink-3">Solutions</p>
+            <p className="text-sm font-medium text-ink-2">Solutions</p>
             <ul className="mt-3 space-y-2 text-[0.9375rem]">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -38,7 +38,7 @@ export function SiteFooter() {
             </ul>
           </nav>
           <nav aria-label="Company">
-            <p className="text-sm font-medium text-ink-3">Company</p>
+            <p className="text-sm font-medium text-ink-2">Company</p>
             <ul className="mt-3 space-y-2 text-[0.9375rem]">
               {company.map((c) => (
                 <li key={c.href}>
@@ -55,7 +55,7 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <p className="mt-10 px-1 text-sm text-ink-3 sm:px-2">
+        <p className="mt-10 px-1 text-sm text-ink-2 sm:px-2">
           © {new Date().getFullYear()} {brand.name}. Founded by {brand.founder}.
         </p>
       </Container>

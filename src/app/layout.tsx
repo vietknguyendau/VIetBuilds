@@ -7,31 +7,31 @@ import { MotionEffects } from "@/components/motion-effects";
 import { SiteFooter } from "@/components/site-footer";
 import { ViewTransitions } from "next-view-transitions";
 import { SiteHeader } from "@/components/site-header";
+import { JsonLd } from "@/components/json-ld";
+import { brand } from "@/content/business";
 import { profile, siteConfig } from "@/content/profile";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: siteConfig.title, template: `%s — ${profile.name}` },
+  title: { default: siteConfig.title, template: `%s | ${brand.name}` },
   description: siteConfig.description,
-  applicationName: "VIET / BUILDS",
-  authors: [{ name: profile.name }],
-  creator: profile.name,
+  applicationName: brand.name,
+  authors: [{ name: brand.founder }],
+  creator: brand.founder,
   keywords: [
-    "Viet Nguyen-Dau",
-    "AI-assisted development",
+    "VietBuilds",
+    "AI receptionist Minneapolis",
+    "online booking for salons",
+    "custom software Minneapolis",
+    "business automation Twin Cities",
+    "small business websites Minnesota",
+    "employee training platform",
     "AI solutions consulting",
-    "business automation",
-    "solutions engineering",
-    "product development",
-    "TrueNorth Community Management",
-    "Minneapolis",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "/",
-    siteName: "VIET / BUILDS",
+    siteName: brand.name,
     title: siteConfig.title,
     description: siteConfig.description,
     locale: "en_US",
@@ -50,17 +50,44 @@ export const viewport: Viewport = {
 // Dark is the signature look; visitors can switch to light and it's remembered.
 const themeScript = `(function(){try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}})()`;
 
-const personJsonLd = {
-  "@context": "https://schema.org",
+// Structured data: the business, its founder, and the website (helps local search).
+const founder = {
   "@type": "Person",
-  name: profile.name,
-  url: siteConfig.url,
-  jobTitle: "Entrepreneur & AI-Assisted Application Builder",
+  "@id": `${siteConfig.url}/#founder`,
+  name: brand.founder,
+  jobTitle: brand.founderTitle,
+  url: `${siteConfig.url}/about`,
   image: `${siteConfig.url}/images/headshot/viet-square.jpg`,
-  address: { "@type": "PostalAddress", addressLocality: "Minneapolis", addressRegion: "MN", addressCountry: "US" },
-  worksFor: { "@type": "Organization", name: "TrueNorth Community Management", url: profile.links.truenorth },
   sameAs: [profile.links.linkedin, profile.links.github].filter(Boolean),
 };
+
+const businessJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${siteConfig.url}/#business`,
+    name: brand.name,
+    slogan: brand.tagline,
+    description: brand.mission,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/qr/icon-512.png`,
+    image: `${siteConfig.url}/opengraph-image`,
+    telephone: profile.card.phone,
+    founder,
+    // A service-area business: city-level address only, no street address.
+    address: { "@type": "PostalAddress", addressLocality: "Minneapolis", addressRegion: "MN", addressCountry: "US" },
+    areaServed: brand.areaServed.map((name) => ({ "@type": "Place", name })),
+    knowsAbout: ["AI receptionists", "Appointment scheduling", "Custom software", "Business process automation", "Websites"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    name: brand.name,
+    url: siteConfig.url,
+    publisher: { "@id": `${siteConfig.url}/#business` },
+  },
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -68,10 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={businessJsonLd} />
       </head>
       <body className="min-h-dvh">
         <SiteHeader />

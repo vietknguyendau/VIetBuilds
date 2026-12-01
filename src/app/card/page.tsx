@@ -73,7 +73,7 @@ export default function CardPage() {
           <UserPlus className="size-5" aria-hidden="true" />
           Save my contact
         </a>
-        <p className="mt-2 text-center text-sm text-ink-3 text-balance">Opens your phone&apos;s &ldquo;Add contact&rdquo; screen, already filled in.</p>
+        <p className="mt-2 text-center text-sm text-ink-2 text-balance">Opens your phone&apos;s &ldquo;Add contact&rdquo; screen, already filled in.</p>
 
         {/* Their info → Viet, by text */}
         <a
@@ -84,7 +84,7 @@ export default function CardPage() {
           <MessageSquareText className="size-5 text-signal" aria-hidden="true" />
           Text me your info
         </a>
-        <p className="mt-2 text-center text-sm text-ink-3 text-balance">
+        <p className="mt-2 text-center text-sm text-ink-2 text-balance">
           Opens a message to me with a quick intro ready to fill in.
         </p>
 

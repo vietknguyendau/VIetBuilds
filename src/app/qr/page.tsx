@@ -24,7 +24,7 @@ export default function QrPage() {
     >
       <KeepAwake />
       <div className="text-center">
-        <p className="font-display text-[1.9rem] font-semibold leading-tight tracking-tight">Scan to save my contact</p>
+        <h1 className="font-display text-[1.9rem] font-semibold leading-tight tracking-tight">Scan to save my contact</h1>
         <p className="mt-1.5 text-[1.0625rem] text-[#C9D3C4]">Point your phone&apos;s camera here</p>
       </div>
 
