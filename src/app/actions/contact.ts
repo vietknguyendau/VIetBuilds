@@ -170,6 +170,7 @@ export async function submitIntake(_prev: IntakeState, formData: FormData): Prom
       });
       await sendEmail({
         to: [values.email],
+        reply_to: to,
         subject: `Thanks for reaching out to ${brand.name}`,
         text: [
           `Hi ${values.name.split(" ")[0]},`,
