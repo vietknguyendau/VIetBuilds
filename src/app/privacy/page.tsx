@@ -4,7 +4,7 @@ import { brand } from "@/content/business";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What VietBuilds collects through this website, why, and how to have it deleted.",
+  description: "What VietBuilds collects through this website, including bookings and the chat assistant, why, and how to have it deleted.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -23,8 +23,25 @@ export default function PrivacyPage() {
               which page sent you, to understand which pages are useful.
             </p>
             <p>
+              <strong className="text-ink">Booking.</strong> When you book a time, we receive your name, email, optional
+              business name and how you&apos;d like to meet. The booking is added to our Google Calendar and you get a
+              calendar invite.
+            </p>
+            <p>
+              <strong className="text-ink">Chat assistant.</strong> The chat button on this site is VietBuilds Assist, our AI
+              assistant. What you type is used to answer you and is sent to our AI provider to write the reply. If you ask us
+              to follow up, the details you choose to share come to us by email. Conversations are kept for up to 180 days.
+              The chat saves a random session ID in your browser so a conversation continues across pages. Details are in the{" "}
+              <a href="https://assist.vietnguyendau.com/privacy" className="text-ink underline underline-offset-4">
+                VietBuilds Assist privacy policy
+              </a>
+              .
+            </p>
+            <p>
               <strong className="text-ink">Why.</strong> Only to respond to your request and prepare for our conversation.
-              We don&apos;t sell or share your information, and we don&apos;t add you to a mailing list.
+              We don&apos;t sell your information or use it for advertising, we share it only with the services that run
+              this site (hosting, email, calendar and the chat assistant&apos;s AI provider), and we don&apos;t add you to a
+              mailing list.
             </p>
             <p>
               <strong className="text-ink">Analytics.</strong> This site uses Vercel Web Analytics to count visits and button
